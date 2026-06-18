@@ -12,7 +12,10 @@ jobs:
           name: Run Postman Collection
           command: |
             newman run "ClickUp Lists API.postman_collection.json" \
-            -e "ClickUpEnv.postman_environment.json"
+            -e "ClickUpEnv.postman_environment.json" \
+            --env-var "baseUrl=${baseUrl}" \
+            --env-var "token=${token}" \
+            --env-var "folder_id=${folder_id}"
 
 workflows:
   version: 2
