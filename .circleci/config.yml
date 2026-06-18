@@ -1,0 +1,22 @@
+version: 2.1
+
+jobs:
+  postman-tests:
+    docker:
+      - image: postman/newman:alpine
+
+    steps:
+      - checkout
+
+      - run:
+          name: Run Postman Collection
+          command: |
+            newman run "ClickUp Lists API.postman_collection.json" \
+            -e "ClickUpEnv.postman_environment.json"
+
+workflows:
+  version: 2
+
+  test:
+    jobs:
+      - postman-tests
